@@ -96,7 +96,7 @@ const Timeline: React.FC = () => {
                 {/* Content Card */}
                 <div className={`card-modern p-6 lg:p-8 ml-12 lg:ml-0 flex-1 ${
                   index % 2 === 0 ? 'lg:mr-8' : 'lg:ml-8'
-                } max-w-lg ${
+                } max-w-lg lg:max-w-[calc(50%_-_2rem)] ${
                   index % 2 === 0 ? 'lg:text-right' : 'lg:text-left'
                 }`}>
                   <div className="mb-3">

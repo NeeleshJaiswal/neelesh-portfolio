@@ -3,14 +3,13 @@ frontend:
   phases:
     preBuild:
       commands:
-        - npm --version
-        - node --version
-        - rm -rf node_modules package-lock.json
-        - npm install --registry https://registry.npmjs.org/ --no-audit --no-fund
+        - nvm install 22
+        - nvm use 22
+        - npm ci
     build:
       commands:
         - npm run build
   artifacts:
-    baseDirectory: build
+    baseDirectory: dist
     files:
       - '**/*'

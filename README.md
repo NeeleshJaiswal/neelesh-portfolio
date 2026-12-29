@@ -66,7 +66,7 @@ A modern, responsive portfolio website showcasing the professional experience an
 ## 🚀 Quick Start
 
 ### Prerequisites
-- **Node.js** (v16 or higher)
+- **Node.js** (v22.12 or higher)
 - **npm** or **yarn** package manager
 
 ### Installation
@@ -79,7 +79,7 @@ A modern, responsive portfolio website showcasing the professional experience an
 
 2. **Install dependencies**
    ```bash
-   npm install
+   npm ci
    ```
 
 3. **Start development server**
@@ -89,7 +89,7 @@ A modern, responsive portfolio website showcasing the professional experience an
 
 4. **Open in browser**
    ```
-   http://localhost:3001
+   http://localhost:5173
    ```
 
 ### Available Scripts
@@ -101,11 +101,8 @@ npm start
 # Production build
 npm run build
 
-# Run tests
-npm test
-
-# Eject configuration (not recommended)
-npm run eject
+# Check TypeScript types
+npm run typecheck
 ```
 
 ## 📁 Project Structure
@@ -194,7 +191,7 @@ Based on 8pt grid: `8px, 16px, 24px, 32px, 40px, 48px, 64px, 80px`
 ### Netlify (Recommended)
 ```bash
 npm run build
-# Deploy build folder to Netlify
+# Deploy the dist folder to Netlify
 ```
 
 ### Vercel (Optimal for React)
@@ -206,17 +203,13 @@ vercel
 ### AWS Amplify (Enterprise)
 ```bash
 npm run build
-# Deploy through AWS Amplify Console
+# Deploy the dist folder through AWS Amplify Console
 ```
 
 ### GitHub Pages
 ```bash
-npm install --save-dev gh-pages
-# Add to package.json scripts:
-# "homepage": "https://yourusername.github.io/neelesh-portfolio"
-# "predeploy": "npm run build"
-# "deploy": "gh-pages -d build"
-npm run deploy
+npm run build
+# Publish the contents of the dist directory.
 ```
 
 ## 🔧 Environment Configuration
@@ -224,9 +217,9 @@ npm run deploy
 ### Development
 ```bash
 # .env.local (optional)
-REACT_APP_ANALYTICS_ID=your_analytics_id
-REACT_APP_CONTACT_EMAIL=neelesh.jaiswal.dev@gmail.com
-REACT_APP_LINKEDIN_ID=jaiswalneelesh
+VITE_ANALYTICS_ID=your_analytics_id
+VITE_CONTACT_EMAIL=neelesh.jaiswal.dev@gmail.com
+VITE_LINKEDIN_ID=jaiswalneelesh
 ```
 
 ### Production Build Optimization

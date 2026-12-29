@@ -114,7 +114,7 @@ const Hero: React.FC = () => {
       </div>
       
       {/* Scroll Indicator */}
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce-subtle">
+      <div className="hidden lg:block absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce-subtle">
         <button 
           onClick={() => scrollToSection('about')}
           className="flex flex-col items-center text-neutral-400 hover:text-primary-600 transition-colors duration-200"

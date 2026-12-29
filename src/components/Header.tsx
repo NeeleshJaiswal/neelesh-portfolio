@@ -24,8 +24,8 @@ const Header: React.FC = () => {
   return (
     <header 
       className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
-        isScrolled 
-          ? 'bg-white/90 backdrop-blur-md shadow-lg border-b border-neutral-200/50' 
+        isScrolled || isMobileMenuOpen
+          ? 'bg-white/95 backdrop-blur-md shadow-lg border-b border-neutral-200/50'
           : 'bg-transparent'
       }`}
     >
@@ -67,6 +67,8 @@ const Header: React.FC = () => {
             className="md:hidden p-2 rounded-lg hover:bg-neutral-100 transition-colors duration-200"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Toggle mobile menu"
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-navigation"
           >
             <div className="w-6 h-6 flex flex-col justify-center space-y-1">
               <span className={`w-6 h-0.5 bg-neutral-700 transition-all duration-300 ${isMobileMenuOpen ? 'rotate-45 translate-y-1.5' : ''}`}></span>
@@ -77,7 +79,14 @@ const Header: React.FC = () => {
         </div>
 
         {/* Mobile Navigation */}
-        <div className={`md:hidden transition-all duration-300 ${isMobileMenuOpen ? 'max-h-80 opacity-100' : 'max-h-0 opacity-0 overflow-hidden'}`}>
+        <div
+          id="mobile-navigation"
+          aria-hidden={!isMobileMenuOpen}
+          inert={!isMobileMenuOpen}
+          className={`md:hidden overflow-y-auto bg-[#fafbff] transition-all duration-300 ${
+            isMobileMenuOpen ? 'max-h-[80dvh] opacity-100 shadow-lg' : 'max-h-0 opacity-0'
+          }`}
+        >
           <nav className="py-4 space-y-4 border-t border-neutral-200">
             {['about', 'skills', 'experience', 'projects', 'contact'].map((item) => (
               <button
