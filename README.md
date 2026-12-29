@@ -195,6 +195,8 @@ npm run build
 ```
 
 ### Vercel (Optimal for React)
+The included `vercel.json` configures Vite and deploys its `dist` output.
+
 ```bash
 npm install -g vercel
 vercel
